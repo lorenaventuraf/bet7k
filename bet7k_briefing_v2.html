@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bet7k · Briefing Estratégico — Node Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface2: #1a2236;
+  --surface3: #222d42;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #4f9cf9;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --accent4: #f59e0b;
+  --danger: #ef4444;
+  --text: #e2e8f0;
+  --text-muted: #6b7280;
+  --text-dim: #94a3b8;
+  --font-d: 'Syne', sans-serif;
+  --font-b: 'DM Sans', sans-serif;
+  --r: 14px;
+  --r-sm: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:var(--font-b); font-size:15px; line-height:1.65; overflow-x:hidden; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(10,14,26,0.9); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:56px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem;
+}
+.nav-logo { font-family:var(--font-d); font-weight:800; font-size:.95rem; color:var(--accent); letter-spacing:.05em; }
+.nav-tabs { display:flex; gap:.25rem; }
+.nav-tab {
+  padding:6px 14px; border-radius:100px; font-size:.75rem; font-weight:600;
+  cursor:pointer; border:none; background:transparent; color:var(--text-muted);
+  transition:all .2s; letter-spacing:.03em;
+}
+.nav-tab:hover { color:var(--text); background:rgba(255,255,255,.05); }
+.nav-tab.active { background:var(--accent); color:#fff; }
+
+/* ── PAGES ── */
+.page { display:none; padding-top:56px; min-height:100vh; }
+.page.active { display:block; }
+
+/* ── HERO ── */
+.hero {
+  padding:80px 2rem 60px;
+  position:relative; overflow:hidden;
+  max-width:1200px; margin:0 auto;
+}
+.hero-bg-glow {
+  position:absolute; top:0; left:0; right:0; bottom:0; pointer-events:none;
+  background:radial-gradient(ellipse 60% 80% at 70% 10%, rgba(79,156,249,.09) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 60% at 10% 80%, rgba(124,58,237,.07) 0%, transparent 70%);
+}
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(79,156,249,.1); border:1px solid rgba(79,156,249,.25);
+  color:var(--accent); font-size:.7rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; padding:5px 14px; border-radius:100px;
+  margin-bottom:1.5rem;
+}
+.badge-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.6)} }
+.hero h1 { font-family:var(--font-d); font-weight:800; font-size:clamp(2.4rem,5vw,4.5rem); line-height:1.05; color:#fff; margin-bottom:1rem; }
+.hero h1 span { color:var(--accent); }
+.hero-sub { font-size:1rem; color:var(--text-dim); max-width:580px; margin-bottom:2.5rem; }
+.kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; margin-bottom:2rem; }
+.kpi { background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); padding:1.25rem; }
+.kpi-l { font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); font-weight:600; margin-bottom:4px; }
+.kpi-v { font-family:var(--font-d); font-weight:800; font-size:1.5rem; color:#fff; }
+.kpi-s { font-size:.72rem; color:var(--text-muted); margin-top:2px; }
+.kpi.blue { border-color:rgba(79,156,249,.3); } .kpi.blue .kpi-v { color:var(--accent); }
+.kpi.green { border-color:rgba(16,185,129,.3); } .kpi.green .kpi-v { color:var(--accent3); }
+.kpi.amber { border-color:rgba(245,158,11,.3); } .kpi.amber .kpi-v { color:var(--accent4); }
+.kpi.purple { border-color:rgba(124,58,237,.3); } .kpi.purple .kpi-v { color:#a78bfa; }
+
+/* ── CONTAINER ── */
+.container { max-width:1200px; margin:0 auto; padding:0 2rem; }
+section { padding:60px 0; }
+.sec-tag { display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; }
+.sec-tag.g { color:var(--accent3); } .sec-tag.a { color:var(--accent4); } .sec-tag.p { color:#a78bfa; }
+h2 { font-family:var(--font-d); font-weight:800; font-size:clamp(1.6rem,3vw,2.4rem); color:#fff; margin-bottom:.75rem; line-height:1.15; }
+.sec-desc { color:var(--text-dim); max-width:600px; margin-bottom:2.5rem; font-size:.95rem; }
+.divider { height:1px; background:var(--border); }
+
+/* ── CARDS ── */
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.25rem; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:1.5rem; transition:border-color .2s, transform .2s; }
+.card:hover { border-color:rgba(79,156,249,.3); transform:translateY(-2px); }
+.card-icon { font-size:1.6rem; margin-bottom:.75rem; }
+.card h3 { font-family:var(--font-d); font-weight:700; font-size:.95rem; color:#fff; margin-bottom:.4rem; }
+.card p { color:var(--text-dim); font-size:.85rem; line-height:1.6; }
+
+/* ── TABLE ── */
+.tbl-wrap { overflow-x:auto; border-radius:var(--r); border:1px solid var(--border); }
+table { width:100%; border-collapse:collapse; }
+thead th { background:var(--surface2); color:var(--text-dim); font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; padding:10px 14px; text-align:left; font-weight:600; border-bottom:1px solid var(--border); white-space:nowrap; }
+thead th:first-child { color:#fff; }
+tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+tbody tr:last-child { border-bottom:none; }
+tbody tr:hover { background:rgba(255,255,255,.025); }
+tbody td { padding:10px 14px; font-size:.83rem; color:var(--text-dim); }
+tbody td:first-child { color:#fff; font-weight:500; }
+
+/* ── TAGS ── */
+.tag { display:inline-block; font-size:.68rem; font-weight:700; padding:3px 9px; border-radius:100px; letter-spacing:.03em; }
+.tg { background:rgba(16,185,129,.15); color:var(--accent3); }
+.tb { background:rgba(79,156,249,.15); color:var(--accent); }
+.ta { background:rgba(245,158,11,.15); color:var(--accent4); }
+.tr { background:rgba(239,68,68,.15); color:var(--danger); }
+.tp { background:rgba(124,58,237,.15); color:#a78bfa; }
+
+/* ── COUNTRY TABS ── */
+.country-nav { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.ctab {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 20px; border-radius:100px;
+  border:1px solid var(--border); background:var(--surface);
+  color:var(--text-dim); font-size:.85rem; font-weight:600;
+  cursor:pointer; transition:all .2s;
+}
+.ctab:hover { border-color:var(--border2); color:var(--text); }
+.ctab.active { border-color:var(--accent); background:rgba(79,156,249,.1); color:#fff; }
+.ctab .flag { font-size:1.2rem; }
+.country-panel { display:none; }
+.country-panel.active { display:block; }
+
+/* ── ACCORDION ── */
+.acc-item { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); margin-bottom:.75rem; overflow:hidden; }
+.acc-head {
+  padding:1.1rem 1.5rem; display:flex; justify-content:space-between; align-items:center;
+  cursor:pointer; transition:background .2s;
+}
+.acc-head:hover { background:var(--surface2); }
+.acc-head-left { display:flex; align-items:center; gap:.75rem; }
+.acc-head-icon { font-size:1.2rem; }
+.acc-head h4 { font-family:var(--font-d); font-weight:700; font-size:.95rem; color:#fff; }
+.acc-head p { font-size:.75rem; color:var(--text-muted); margin-top:2px; }
+.acc-arrow { color:var(--text-muted); font-size:1rem; transition:transform .3s; }
+.acc-item.open .acc-arrow { transform:rotate(180deg); }
+.acc-body { display:none; padding:0 1.5rem 1.5rem; border-top:1px solid var(--border); }
+.acc-item.open .acc-body { display:block; }
+
+/* ── SCRIPT BOX ── */
+.script-box {
+  background:var(--surface2); border:1px solid var(--border2); border-radius:var(--r);
+  padding:1.5rem; margin-top:1rem;
+}
+.script-box h5 { font-family:var(--font-d); font-weight:700; color:var(--accent); font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:1rem; }
+.script-line { display:flex; gap:1rem; margin-bottom:.75rem; }
+.script-time { font-size:.72rem; font-weight:700; color:var(--accent4); min-width:50px; padding-top:2px; }
+.script-text { font-size:.87rem; color:var(--text-dim); line-height:1.6; }
+.script-text strong { color:#fff; }
+
+/* ── COPY BOX ── */
+.copy-box {
+  background:var(--surface3); border-left:3px solid var(--accent3);
+  border-radius:0 var(--r-sm) var(--r-sm) 0; padding:1.25rem 1.5rem; margin-top:1rem;
+  position:relative;
+}
+.copy-box.mx { border-color:#f59e0b; }
+.copy-box.cl { border-color:#4f9cf9; }
+.copy-box.ng { border-color:#ef4444; }
+.copy-box.fi { border-color:#a78bfa; }
+.copy-box pre { font-family:var(--font-b); font-size:.83rem; color:var(--text-dim); white-space:pre-wrap; line-height:1.7; }
+.copy-btn {
+  position:absolute; top:.75rem; right:.75rem;
+  background:var(--surface2); border:1px solid var(--border2); border-radius:var(--r-sm);
+  color:var(--text-muted); font-size:.7rem; padding:4px 10px; cursor:pointer;
+  transition:all .2s;
+}
+.copy-btn:hover { color:#fff; border-color:var(--border2); }
+.copy-btn.copied { color:var(--accent3); border-color:var(--accent3); }
+
+/* ── CHANNEL CARDS ── */
+.channel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-top:1rem; }
+.channel-card {
+  background:var(--surface2); border:1px solid var(--border); border-radius:var(--r);
+  padding:1.1rem; text-align:center; transition:border-color .2s;
+}
+.channel-card:hover { border-color:rgba(79,156,249,.3); }
+.channel-icon { font-size:2rem; margin-bottom:.5rem; }
+.channel-name { font-weight:700; color:#fff; font-size:.85rem; margin-bottom:.25rem; }
+.channel-role { font-size:.75rem; color:var(--text-muted); }
+.channel-score { margin-top:.5rem; }
+.channel-bar { height:4px; background:var(--surface); border-radius:99px; overflow:hidden; margin-top:4px; }
+.channel-fill { height:100%; border-radius:99px; }
+
+/* ── FUNNEL ── */
+.funnel { display:flex; flex-direction:column; gap:.5rem; max-width:500px; }
+.funnel-step {
+  background:var(--surface2); border:1px solid var(--border); border-radius:var(--r-sm);
+  padding:.85rem 1.25rem; display:flex; align-items:center; gap:1rem;
+  position:relative;
+}
+.funnel-step::after {
+  content:'↓'; position:absolute; bottom:-1.1rem; left:50%; transform:translateX(-50%);
+  color:var(--text-muted); font-size:.8rem; z-index:1;
+}
+.funnel-step:last-child::after { display:none; }
+.funnel-num { width:28px; height:28px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem; color:#fff; flex-shrink:0; }
+.funnel-label { font-weight:600; color:#fff; font-size:.85rem; }
+.funnel-sub { font-size:.75rem; color:var(--text-muted); }
+
+/* ── BAR CHART ── */
+.bar-chart { display:flex; flex-direction:column; gap:.65rem; }
+.bar-row { display:flex; align-items:center; gap:1rem; }
+.bar-label { min-width:100px; font-size:.8rem; color:var(--text-dim); text-align:right; }
+.bar-track { flex:1; height:26px; background:var(--surface2); border-radius:6px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:10px; font-size:.72rem; font-weight:700; color:#fff; min-width:50px; }
+.bar-meta { min-width:70px; font-size:.75rem; color:var(--text-muted); }
+
+/* ── HIGHLIGHT ── */
+.hl { background:linear-gradient(135deg,rgba(79,156,249,.08),rgba(124,58,237,.08)); border:1px solid rgba(79,156,249,.2); border-radius:var(--r); padding:1.5rem; margin:1.5rem 0; }
+.hl h4 { font-family:var(--font-d); font-weight:700; color:#fff; margin-bottom:.4rem; font-size:.95rem; }
+.hl p { color:var(--text-dim); font-size:.875rem; }
+
+/* ── COMPARE MATRIX ── */
+.matrix { overflow-x:auto; border-radius:var(--r); border:1px solid var(--border); }
+.matrix-head { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; background:var(--surface2); border-bottom:1px solid var(--border); }
+.matrix-row { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; border-bottom:1px solid var(--border); transition:background .15s; }
+.matrix-row:last-child { border-bottom:none; }
+.matrix-row:hover { background:rgba(255,255,255,.02); }
+.matrix-head span, .matrix-row span { padding:10px 12px; font-size:.78rem; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--text-muted); border-right:1px solid var(--border); }
+.matrix-head span { font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.65rem; }
+.matrix-head span:first-child, .matrix-row span:first-child { justify-content:flex-start; color:var(--text); font-weight:500; }
+.matrix-head span:last-child, .matrix-row span:last-child { border-right:none; }
+
+/* ── SCORE CARDS ── */
+.score-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+.score-card { background:var(--surface2); border:1px solid var(--border); border-radius:var(--r); padding:1.25rem; }
+.score-card-h { display:flex; justify-content:space-between; margin-bottom:.75rem; }
+.score-card-label { font-size:.78rem; color:var(--text-dim); }
+.score-card-val { font-family:var(--font-d); font-weight:800; font-size:1.4rem; color:#fff; }
+.mini-bar { height:4px; background:var(--surface); border-radius:99px; overflow:hidden; }
+.mini-fill { height:100%; border-radius:99px; }
+.score-desc { font-size:.75rem; color:var(--text-muted); margin-top:.5rem; }
+
+/* ── FOOTER ── */
+footer { background:var(--surface); border-top:1px solid var(--border); padding:2rem; text-align:center; color:var(--text-muted); font-size:.78rem; }
+footer strong { color:var(--accent); font-family:var(--font-d); }
+
+/* ── ANIMATIONS ── */
+.fade-in { opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:640px) {
+  .nav-tabs { display:none; }
+  .matrix-head, .matrix-row { grid-template-columns:1.5fr repeat(4,.9fr); }
+  .matrix-head span, .matrix-row span { font-size:.65rem; padding:8px 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">NODE DATA × BET7K</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('overview')">Visão Geral</button>
+    <button class="nav-tab" onclick="showPage('countries')">Países</button>
+    <button class="nav-tab" onclick="showPage('traffic')">Tráfego</button>
+    <button class="nav-tab" onclick="showPage('nodedata')">Node Data</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 — VISÃO GERAL
+════════════════════════════════════════════════ -->
+<div class="page active" id="page-overview">
+
+  <!-- HERO -->
+  <div style="position:relative; overflow:hidden;">
+    <div class="hero">
+      <div class="hero-bg-glow"></div>
+      <div class="badge"><span class="badge-dot"></span>Briefing Estratégico · Março 2026</div>
+      <h1>Bet7k &amp;<br><span>Expansão Global</span></h1>
+      <p class="hero-sub">Tudo que a equipe Node Data precisa dominar: quem é a empresa, onde está crescendo, como o público se comporta em cada país e onde entramos.</p>
+      <div class="kpi-row">
+        <div class="kpi blue"><div class="kpi-l">Fundação</div><div class="kpi-v">2022</div><div class="kpi-s">Nova Lima, MG</div></div>
+        <div class="kpi green"><div class="kpi-l">Usuários Est.</div><div class="kpi-v">+500k</div><div class="kpi-s">Brasil</div></div>
+        <div class="kpi amber"><div class="kpi-l">GGR Brasil 1ºsem</div><div class="kpi-v">R$17,4bi</div><div class="kpi-s">Setor total</div></div>
+        <div class="kpi purple"><div class="kpi-l">Prêmios</div><div class="kpi-v">6+</div><div class="kpi-s">SiGMA, BiS, BR</div></div>
+        <div class="kpi blue"><div class="kpi-l">Nota RA</div><div class="kpi-v">9,1/10</div><div class="kpi-s">RA1000</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPRESA -->
+  <section style="background:var(--surface); border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-tag">A Empresa</div>
+    <h2>Quem é a Bet7k</h2>
+    <p class="sec-desc">Startup 100% brasileira que em menos de 3 anos virou referência no iGaming nacional — e agora mira 4 mercados internacionais simultâneos.</p>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">⚡</div><h3>Diferencial Core</h3><p>Saque via Pix instantâneo com 1 clique, suporte 24/7 humanizado sem chatbot e criador de apostas personalizadas com livestreaming.</p></div>
+      <div class="card"><div class="card-icon">🏆</div><h3>Marcas do Grupo</h3><p><strong style="color:#fff">7kBet</strong> (produto principal), <strong style="color:#fff">CassinoPix</strong> e <strong style="color:#fff">Bet Vera</strong>. Operadas pela Ana Gaming Brasil S.A. — CNPJ 55.933.850/0001-34.</p></div>
+      <div class="card"><div class="card-icon">📈</div><h3>Crescimento</h3><p><strong style="color:#fff">4x em 2 anos</strong> em acessos e base de usuários. Licença federal 0054/2024, uma das primeiras do Brasil.</p></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- COMPARATIVO MERCADOS -->
+  <section>
+  <div class="container">
+    <div class="sec-tag a">Comparativo Consolidado</div>
+    <h2>Os 4 Mercados em Números</h2>
+    <p class="sec-desc">Uma leitura rápida para entender onde cada país se encaixa estrategicamente.</p>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem 1.5rem 2rem;" class="fade-in">
+      <div class="sec-tag a" style="margin-bottom:1rem">ARPU Anual por Apostador Online (US$)</div>
+      <div class="bar-chart">
+        <div class="bar-row"><span class="bar-label">🇫🇮 Finlândia</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#7c3aed,#4f9cf9)">US$ 1.150</div></div><span class="bar-meta">3x o Brasil</span></div>
+        <div class="bar-row"><span class="bar-label">🇨🇱 Chile</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:linear-gradient(90deg,#10b981,#4f9cf9)">~US$ 600*</div></div><span class="bar-meta">estimado</span></div>
+        <div class="bar-row"><span class="bar-label">🇲🇽 México</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#f59e0b,#ef4444)">~US$ 460</div></div><span class="bar-meta">online sports</span></div>
+        <div class="bar-row"><span class="bar-label">🇧🇷 Brasil</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:linear-gradient(90deg,#3b82f6,#06b6d4)">~US$ 360</div></div><span class="bar-meta">referência</span></div>
+        <div class="bar-row"><span class="bar-label">🇳🇬 Nigéria</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:linear-gradient(90deg,#ef4444,#f97316)">US$ 137</div></div><span class="bar-meta">formal</span></div>
+      </div>
+    </div>
+
+    <div class="matrix fade-in" style="margin-top:1.5rem">
+      <div class="matrix-head">
+        <span>Dimensão</span><span>🇳🇬 Nigéria</span><span>🇨🇱 Chile</span><span>🇲🇽 México</span><span>🇫🇮 Finlândia</span>
+      </div>
+      <div class="matrix-row"><span>População</span><span>220 mi</span><span>19 mi</span><span>130 mi</span><span>5,6 mi</span></div>
+      <div class="matrix-row"><span>Apostadores</span><span>60 mi</span><span>~7 mi</span><span>18 mi</span><span>~1,3 mi</span></div>
+      <div class="matrix-row"><span>Ticket</span><span><span class="tag tr">Baixo</span></span><span><span class="tag tg">Alto</span></span><span><span class="tag ta">Médio</span></span><span><span class="tag tb">Altíssimo</span></span></div>
+      <div class="matrix-row"><span>Regulação</span><span><span class="tag tr">Caótica</span></span><span><span class="tag ta">Em aprovação</span></span><span><span class="tag ta">Reforma 2026</span></span><span><span class="tag tg">Nova lei 2025</span></span></div>
+      <div class="matrix-row"><span>Canal principal</span><span>Telegram/X</span><span>Instagram/TikTok</span><span>Facebook/WhatsApp</span><span>Reddit/Google</span></div>
+      <div class="matrix-row"><span>Chat dominante</span><span>WhatsApp/Telegram</span><span>WhatsApp/Telegram</span><span>WhatsApp (90%+)</span><span>Discord/Reddit</span></div>
+      <div class="matrix-row"><span>Prioridade</span><span><span class="tag ta">Médio prazo</span></span><span><span class="tag tg">Curto prazo</span></span><span><span class="tag ta">Médio prazo</span></span><span><span class="tag tp">Longo prazo</span></span></div>
+    </div>
+  </div>
+  </section>
+
+</div><!-- /page-overview -->
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 — PAÍSES
+════════════════════════════════════════════════ -->
+<div class="page" id="page-countries">
+<div style="padding-top:20px; background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:56px; z-index:100;">
+  <div class="container" style="padding-top:1rem; padding-bottom:1rem;">
+    <div class="country-nav">
+      <div class="ctab active" onclick="showCountry('ng')"><span class="flag">🇳🇬</span> Nigéria</div>
+      <div class="ctab" onclick="showCountry('cl')"><span class="flag">🇨🇱</span> Chile</div>
+      <div class="ctab" onclick="showCountry('mx')"><span class="flag">🇲🇽</span> México</div>
+      <div class="ctab" onclick="showCountry('fi')"><span class="flag">🇫🇮</span> Finlândia</div>
+    </div>
+  </div>
+</div>
+
+<!-- NIGERIA -->
+<div class="country-panel active" id="panel-ng">
+<section>
+<div class="container">
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+    <span style="font-size:3rem">🇳🇬</span>
+    <div>
+      <div class="sec-tag">África · Maior mercado do continente</div>
+      <h2 style="margin-bottom:0">Nigéria</h2>
+    </div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="kpi-l">População</div><div class="kpi-v">220 mi</div><div class="kpi-s">>60% abaixo de 25 anos</div></div>
+    <div class="kpi amber"><div class="kpi-l">Apostadores</div><div class="kpi-v">~60 mi</div><div class="kpi-s">27% da população</div></div>
+    <div class="kpi green"><div class="kpi-l">GGR Esportes (2025)</div><div class="kpi-v">US$325mi+</div><div class="kpi-s">Formal. Total bem maior.</div></div>
+    <div class="kpi purple"><div class="kpi-l">CAGR</div><div class="kpi-v">8-12%</div><div class="kpi-s">ao ano</div></div>
+  </div>
+
+  <!-- ACCORDIONS NIGERIA -->
+  <div class="acc-item open">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📊</span><div><h4>Mercado & Cultura</h4><p>Como o nigeriano aposta</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--text-dim);font-size:.875rem;line-height:1.7">O futebol representa <strong style="color:#fff">70-75% de todas as apostas</strong>. Premier League inglesa, Champions League e ligas locais dominam. A aposta é vista como <strong style="color:#fff">oportunidade real de complementar renda</strong> — não só entretenimento.<br><br>O apostador nigeriano é jovem, urbano e opera <strong style="color:#fff">100% pelo celular</strong>. Tickets unitários baixos, porém altíssima frequência. Mercado informal massivo.</p>
+        </div>
+        <div>
+          <div class="hl"><h4>⚠️ Dinâmica Regulatória Pós-2024</h4><p>Supremo desfederalizou o setor em nov/2024. A NLRC perdeu jurisdição nacional. 22+ estados formaram a FSGRN com o URC (Universal Reciprocity Certificate) — melhor rota de entrada para operar em múltiplos estados com uma licença só.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📱</span><div><h4>Canais & Comportamento Digital</h4><p>Onde o apostador nigeriano está</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="channel-grid">
+        <div class="channel-card"><div class="channel-icon">✈️</div><div class="channel-name">Telegram</div><div class="channel-role">Canal principal de apostas</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>95%</span></div><div class="channel-bar"><div class="channel-fill" style="width:95%;background:#ef4444"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🐦</div><div class="channel-name">Twitter (X)</div><div class="channel-role">Discussão esportiva em tempo real</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>88%</span></div><div class="channel-bar"><div class="channel-fill" style="width:88%;background:#1d9bf0"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">💬</div><div class="channel-name">WhatsApp</div><div class="channel-role">Contato direto e grupos</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>85%</span></div><div class="channel-bar"><div class="channel-fill" style="width:85%;background:#25d366"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">👥</div><div class="channel-name">Facebook Lite</div><div class="channel-role">Massa, economiza dados</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>70%</span></div><div class="channel-bar"><div class="channel-fill" style="width:70%;background:#1877f2"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🎵</div><div class="channel-name">TikTok</div><div class="channel-role">Descoberta, público jovem</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>60%</span></div><div class="channel-bar"><div class="channel-fill" style="width:60%;background:#ff0050"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">📨</div><div class="channel-name">SMS</div><div class="channel-role">Ainda muito forte no país</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>55%</span></div><div class="channel-bar"><div class="channel-fill" style="width:55%;background:#888"></div></div></div></div>
+      </div>
+      <div class="hl" style="margin-top:1.5rem"><h4>💡 Comportamento das Comunidades</h4><p>Grupos de Telegram com 10.000+ membros trocam "Booking Codes" (códigos prontos de apostas múltiplas). Influenciadores de Twitter Sports têm custo de aquisição muito baixo. O apostador nigeriano <strong style="color:#fff">não segue marcas — segue pessoas</strong> que provam resultados.</p></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">🚧</span><div><h4>Barreiras de Entrada</h4><p>O que dificulta operar lá</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Capital mínimo: N$30 mi (~R$ 150k) para licença esportiva</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Taxa ROP (Remote Operator): US$ 100k/ano</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Empresa local obrigatória (registro no CAC)</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Integração ao sistema Sentinel (AML/KYC)</p>
+        </div>
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Pagamentos fragmentados: bancos, mobile money, cartões</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Infraestrutura de dados instável em regiões rurais</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Alta concorrência: Bet9ja, NairaBET, 1xBet, Betway</p>
+          <p style="color:var(--text-dim);font-size:.85rem">• Instabilidade regulatória — Central Gaming Bill 2025 em disputa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div><!-- /panel-ng -->
+
+<!-- CHILE -->
+<div class="country-panel" id="panel-cl">
+<section>
+<div class="container">
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+    <span style="font-size:3rem">🇨🇱</span>
+    <div>
+      <div class="sec-tag g">América Latina · Regulação iminente + alto ticket</div>
+      <h2 style="margin-bottom:0">Chile</h2>
+    </div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="kpi-l">População</div><div class="kpi-v">19,4 mi</div><div class="kpi-s">Internet: 90% da pop.</div></div>
+    <div class="kpi amber"><div class="kpi-l">Apostadores</div><div class="kpi-v">~7 mi</div><div class="kpi-s">45% dos adultos</div></div>
+    <div class="kpi green"><div class="kpi-l">Mercado Total Est.</div><div class="kpi-v">US$840mi+</div><div class="kpi-s">Crescimento 6,9%/ano</div></div>
+    <div class="kpi purple"><div class="kpi-l">PIB per capita</div><div class="kpi-v">US$16k</div><div class="kpi-s">2x o brasileiro</div></div>
+  </div>
+
+  <div class="acc-item open">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📊</span><div><h4>Mercado & Cultura</h4><p>Como o chileno aposta</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div><p style="color:var(--text-dim);font-size:.875rem;line-height:1.7">O Chile tem a maior penetração de apostas per capita da LATAM. Entre 45% e 60% dos adultos já apostaram. Público <strong style="color:#fff">mais exigente visualmente</strong>, com alta penetração digital. Foco em <strong style="color:#fff">segurança, transparência e saque rápido</strong>.<br><br>Futebol (La Roja), Libertadores e Premier League dominam. A Bet7k já tem presença (@bet7k.chile no Instagram).</p></div>
+        <div><div class="hl"><h4>⚖️ Regulação em Aprovação</h4><p>Senado chileno aprovou por 27x3 o projeto de lei em 2025. Cria regime de licenciamento via Superintendência de Casinos. Taxa de 2% do GGR para o esporte nacional. Detalhes em comissões parlamentares. Operadores que entraram antes têm vantagem de first-mover — mas precisam se regularizar.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📱</span><div><h4>Canais & Comportamento Digital</h4><p>Onde o apostador chileno está</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="channel-grid">
+        <div class="channel-card"><div class="channel-icon">📸</div><div class="channel-name">Instagram</div><div class="channel-role">Tráfego pago principal</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>92%</span></div><div class="channel-bar"><div class="channel-fill" style="width:92%;background:linear-gradient(90deg,#f77737,#c13584)"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🎵</div><div class="channel-name">TikTok</div><div class="channel-role">Descoberta rápida</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>85%</span></div><div class="channel-bar"><div class="channel-fill" style="width:85%;background:#ff0050"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">▶️</div><div class="channel-name">YouTube</div><div class="channel-role">Streamers e conteúdo longo</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>80%</span></div><div class="channel-bar"><div class="channel-fill" style="width:80%;background:#ff0000"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">💬</div><div class="channel-name">WhatsApp</div><div class="channel-role">Contato direto</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>75%</span></div><div class="channel-bar"><div class="channel-fill" style="width:75%;background:#25d366"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">✈️</div><div class="channel-name">Telegram</div><div class="channel-role">Canais de sinais e privacidade</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>65%</span></div><div class="channel-bar"><div class="channel-fill" style="width:65%;background:#2ca5e0"></div></div></div></div>
+      </div>
+      <div class="hl" style="margin-top:1.5rem"><h4>💡 Comportamento das Comunidades</h4><p>Streamers de casino/sports têm grande influência. O chileno pesquisa antes de depositar — <strong style="color:#fff">segurança digital e transparência</strong> são decisivos. Grupos de Telegram crescem por privacidade e bots automatizados de sinais. WhatsApp ainda domina o contato direto com influenciadores locais.</p></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">🚧</span><div><h4>Barreiras de Entrada</h4><p>O que dificulta operar lá</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Licenciamento via Superintendência de Casinos ainda em formação</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Empresa local registrada no Chile obrigatória</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Risco jurídico: operadores ilegais antes da lei podem ter restrições</p>
+        </div>
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Sem equivalente ao PIX — integrações com Webpay, Khipu, bancos locais</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Concorrência de europeus estabelecidos (Betano, Betsson, 1xBet)</p>
+          <p style="color:var(--text-dim);font-size:.85rem">• Supremo chileno já bloqueou sites não autorizados (dez/2025)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div><!-- /panel-cl -->
+
+<!-- MEXICO -->
+<div class="country-panel" id="panel-mx">
+<section>
+<div class="container">
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+    <span style="font-size:3rem">🇲🇽</span>
+    <div>
+      <div class="sec-tag a">América Latina · 2º maior mercado LATAM</div>
+      <h2 style="margin-bottom:0">México</h2>
+    </div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="kpi-l">População</div><div class="kpi-v">130 mi</div><div class="kpi-s">Internet: 70%+</div></div>
+    <div class="kpi amber"><div class="kpi-l">Contas Online</div><div class="kpi-v">18 mi</div><div class="kpi-s">Ativas em 2024</div></div>
+    <div class="kpi green"><div class="kpi-l">GGR Online Esportes</div><div class="kpi-v">US$1,86bi</div><div class="kpi-s">2024</div></div>
+    <div class="kpi purple"><div class="kpi-l">CAGR 2025-2030</div><div class="kpi-v">11,9%</div><div class="kpi-s">ao ano</div></div>
+  </div>
+
+  <div class="acc-item open">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📊</span><div><h4>Mercado & Cultura</h4><p>Como o mexicano aposta</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div><p style="color:var(--text-dim);font-size:.875rem;line-height:1.7">Muito similar ao Brasil em volume e comportamento. Futebol (Liga MX), basebol, lucha libre e NBA são os produtos mais apostados. O público <strong style="color:#fff">Classe C mexicano</strong> reage muito bem a depoimentos reais e influenciadores locais de esportes.<br><br><strong style="color:#fff">Confiança é construída via proximidade</strong> — o anúncio precisa parecer recomendação de amigo, não publicidade corporativa. 25% têm interesse em apostas de eSports.</p></div>
+        <div><div class="hl"><h4>⚖️ Regulação Complexa</h4><p>SEGOB/DGJS regula desde 1947. Estrangeiros só podem operar via parceiro local licenciado. Reforma prevista para 2026. Mais de 350 cassinos físicos e 30+ operadores digitais .mx. Outros 50+ operam com licenças internacionais.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📱</span><div><h4>Canais & Comportamento Digital</h4><p>Onde o apostador mexicano está</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="channel-grid">
+        <div class="channel-card"><div class="channel-icon">💬</div><div class="channel-name">WhatsApp</div><div class="channel-role">Canal soberano (90%+ da pop.)</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>95%</span></div><div class="channel-bar"><div class="channel-fill" style="width:95%;background:#25d366"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">👥</div><div class="channel-name">Facebook</div><div class="channel-role">Rei absoluto para aquisição em massa</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>90%</span></div><div class="channel-bar"><div class="channel-fill" style="width:90%;background:#1877f2"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">📸</div><div class="channel-name">Instagram</div><div class="channel-role">Público jovem 20-30 anos</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>80%</span></div><div class="channel-bar"><div class="channel-fill" style="width:80%;background:linear-gradient(90deg,#f77737,#c13584)"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">▶️</div><div class="channel-name">YouTube</div><div class="channel-role">Conteúdo longo, tutoriais</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>70%</span></div><div class="channel-bar"><div class="channel-fill" style="width:70%;background:#ff0000"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🎵</div><div class="channel-name">TikTok</div><div class="channel-role">Crescimento rápido</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>65%</span></div><div class="channel-bar"><div class="channel-fill" style="width:65%;background:#ff0050"></div></div></div></div>
+      </div>
+      <div class="hl" style="margin-top:1.5rem"><h4>💡 Comportamento das Comunidades</h4><p>Grupos de "Picks" e prognósticos funcionam via WhatsApp. A porta de entrada é sempre um <strong style="color:#fff">grupo de apostas onde um "especialista" envia palpites do dia</strong>. Autoridade vem de proximidade — parece amigo, não corporação. OXXO e SPEI são métodos de pagamento locais que geram confiança imediata quando mencionados.</p></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">🚧</span><div><h4>Barreiras de Entrada</h4><p>O que dificulta operar lá</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Estrangeiros só operam via parceiro local licenciado SEGOB</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Lei de 1947 desatualizada — incerteza em produtos digitais</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Penetração bancária 55-60% — sem equivalente ao PIX</p>
+        </div>
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Competição pesada: Bet365, Betano, Betway já investindo forte</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Necessidade de integração OXXO Pay, SPEI, wallets locais</p>
+          <p style="color:var(--text-dim);font-size:.85rem">• Decreto presidencial ameaça modelo de associação com licenças existentes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div><!-- /panel-mx -->
+
+<!-- FINLANDIA -->
+<div class="country-panel" id="panel-fi">
+<section>
+<div class="container">
+  <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+    <span style="font-size:3rem">🇫🇮</span>
+    <div>
+      <div class="sec-tag p">Europa · Mercado premium, janela histórica</div>
+      <h2 style="margin-bottom:0">Finlândia</h2>
+    </div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi blue"><div class="kpi-l">População</div><div class="kpi-v">5,6 mi</div><div class="kpi-s">Alta renda, >US$50k PIB/cap</div></div>
+    <div class="kpi purple"><div class="kpi-l">GGR Total</div><div class="kpi-v">€2,4bi</div><div class="kpi-s">65% online</div></div>
+    <div class="kpi amber"><div class="kpi-l">ARPU Online</div><div class="kpi-v">US$1.150</div><div class="kpi-s">3x o Brasil</div></div>
+    <div class="kpi green"><div class="kpi-l">Licenças Abrem</div><div class="kpi-v">mar/2026</div><div class="kpi-s">Mercado: jul/2027</div></div>
+  </div>
+
+  <div class="acc-item open">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📊</span><div><h4>Mercado & Cultura</h4><p>Como o finlandês aposta</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div><p style="color:var(--text-dim);font-size:.875rem;line-height:1.7">Uma das maiores taxas per capita de apostas do mundo. <strong style="color:#fff">45% da população adulta</strong> joga. Hóquei no gelo é o principal esporte apostado, seguido de futebol europeu e e-sports (crescimento de 45% em 2025).<br><br>O apostador finlandês é <strong style="color:#fff">analítico, data-driven</strong>. Não segue "vendedores de ilusão" — quer dados, estatísticas e transparência. 50% já jogam em sites offshore (demanda reprimida pelo monopólio Veikkaus).</p></div>
+        <div><div class="hl" style="border-color:rgba(167,139,250,.3)"><h4>🔑 Janela Histórica 2026-2027</h4><p>Lei aprovada em dez/2025. Candidaturas abertas em <strong style="color:#fff">1 mar/2026</strong>. Mercado vai ao ar em <strong style="color:#fff">1 jul/2027</strong>. GGR Tax: 22%. ~30+ operadores esperados. Taxa de candidatura: €29.000. Quem entrar agora terá vantagem de reconhecimento de marca.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">📱</span><div><h4>Canais & Comportamento Digital</h4><p>Onde o apostador finlandês está</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="channel-grid">
+        <div class="channel-card"><div class="channel-icon">🔴</div><div class="channel-name">Reddit</div><div class="channel-role">Comunidades e estratégia</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>90%</span></div><div class="channel-bar"><div class="channel-fill" style="width:90%;background:#ff4500"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">▶️</div><div class="channel-name">YouTube</div><div class="channel-role">Tutoriais e análises</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>85%</span></div><div class="channel-bar"><div class="channel-fill" style="width:85%;background:#ff0000"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🎮</div><div class="channel-name">Discord</div><div class="channel-role">Comunidades especializadas</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>80%</span></div><div class="channel-bar"><div class="channel-fill" style="width:80%;background:#5865f2"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">🔍</div><div class="channel-name">Google Search</div><div class="channel-role">Pesquisa e comparação</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>88%</span></div><div class="channel-bar"><div class="channel-fill" style="width:88%;background:#4285f4"></div></div></div></div>
+        <div class="channel-card"><div class="channel-icon">👥</div><div class="channel-name">Facebook</div><div class="channel-role">Faixa etária mais velha</div><div class="channel-score"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted)"><span>Importância</span><span>55%</span></div><div class="channel-bar"><div class="channel-fill" style="width:55%;background:#1877f2"></div></div></div></div>
+      </div>
+      <div class="hl" style="margin-top:1.5rem;border-color:rgba(167,139,250,.3)"><h4>💡 Comportamento das Comunidades</h4><p>Fóruns especializados e comunidades no Discord discutem <strong style="color:#fff">estatísticas avançadas, EV+ e value betting</strong>. Não funcionam promessas — funcionam <strong style="color:#fff">dados que comprovam método</strong>. Marketing de conteúdo e SEO superam tráfego pago. CPA altíssimo, mas LTV (valor de vida do cliente) é o maior entre os quatro países.</p></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      <div class="acc-head-left"><span class="acc-head-icon">🚧</span><div><h4>Barreiras de Entrada</h4><p>O que dificulta operar lá</p></div></div>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-body" style="padding-top:1rem">
+      <div class="grid-2">
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Conformidade total com GDPR europeu</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Política completa de AML/KYC com FIU finlandesa</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Localização obrigatória em finlandês/sueco</p>
+        </div>
+        <div>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Possível proibição de marketing de afiliados</p>
+          <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem">• Bônus só para clientes já existentes</p>
+          <p style="color:var(--text-dim);font-size:.85rem">• Concorrência de grandes europeus: Bet365, Betsson, Kindred, LeoVegas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div><!-- /panel-fi -->
+
+</div><!-- /page-countries -->
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 — TRÁFEGO
+════════════════════════════════════════════════ -->
+<div class="page" id="page-traffic">
+<section style="padding-top:40px">
+<div class="container">
+  <div class="sec-tag a">Tráfego & Conversão</div>
+  <h2>Roteiros e Copies por País</h2>
+  <p class="sec-desc">Scripts de vídeo, criativos de imagem e copies prontas — adaptados para o que converte em cada cultura.</p>
+
+  <!-- MEXICO TRAFFIC -->
+  <div style="margin-bottom:3rem">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <span style="font-size:2rem">🇲🇽</span>
+      <div><h3 style="font-family:var(--font-d);font-weight:800;color:#fff;font-size:1.3rem">México</h3><p style="color:var(--accent4);font-size:.8rem;font-weight:600">"La Confianza e El Barrio" · Facebook/WhatsApp</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🎥</span><div><h4>Roteiro de Vídeo (UGC)</h4><p>TikTok/Reels 9:16</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="script-box">
+              <h5>🎬 Visual: Pessoa comum, camisa de time, celular na mão, ambiente caseiro</h5>
+              <div class="script-line"><span class="script-time">0–3s HOOK</span><span class="script-text"><strong>"¡Cuate! ¿Sigues perdiendo lana con apps que no pagan?"</strong> (Mostra app com saldo verde)</span></div>
+              <div class="script-line"><span class="script-time">3–10s CORPO</span><span class="script-text">"Yo también estaba igual, hasta que entré al grupo de la familia. Mira los retiros que hice ayer, directo a mi cuenta." (Print de transação rápida)</span></div>
+              <div class="script-line"><span class="script-time">10–15s CTA</span><span class="script-text"><strong>"Haz clic aquí abajo. Te espero en el WhatsApp para pasarte las fijas de hoy. ¡Ándale!"</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="acc-item" style="margin-top:.5rem">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🖼️</span><div><h4>Criativo de Imagem</h4><p>Estático/Carrossel</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.75rem"><strong style="color:#fff">Estilo:</strong> Cores vibrantes — Verde/Branco/Vermelho</p>
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem"><strong style="color:#fff">Texto na imagem:</strong> "¡Paga en Minutos! 💸 Retiros rápidos por OXXO o transferencia."</p>
+            <p style="color:var(--text-dim);font-size:.85rem"><strong style="color:#fff">Por que funciona:</strong> Mencionar OXXO e SPEI (métodos locais) gera confiança imediata. O mexicano precisa reconhecer o método de pagamento.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">✍️</span><div><h4>Copy para Post/Ad</h4><p>Facebook / Instagram</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="copy-box mx" style="position:relative">
+              <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+              <pre>¡No te quedes fuera de la jugada, compadre! ⚽️🇲🇽
+
+Ya somos más de 5,000 en el grupo recibiendo las fijas todos los días. Si estás cansado de las apps que te ponen trabas para cobrar, cámbiate a la plataforma que sí cumple. Pagos rápidos por OXXO y SPEI. 💸
+
+✅ Registro fácil
+✅ Retiros el mismo día
+✅ Soporte 24/7 en español
+
+¡Toca el botón y mándame un "HOLA" al WhatsApp para darte tu bono de bienvenida! 👇
+#ApuestasMexico #LigaMX #GanarDinero #FijasDeHoy</pre>
+            </div>
+            <div class="hl" style="margin-top:1rem"><h4>🧠 Gatilho: Prova Social + Ganância Solidária</h4><p>O mexicano precisa sentir que está entrando num grupo, não comprando um serviço. "5.000 no grupo" ativa o FOMO. Mencionar WhatsApp reduz o atrito de conversão.</p></div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem">
+          <div class="sec-tag a">Funil de Conversão</div>
+          <div class="funnel" style="margin-top:.75rem">
+            <div class="funnel-step"><div class="funnel-num">1</div><div><div class="funnel-label">Facebook/Instagram Ad</div><div class="funnel-sub">UGC estilo amigo</div></div></div>
+            <div class="funnel-step"><div class="funnel-num">2</div><div><div class="funnel-label">Clique → WhatsApp</div><div class="funnel-sub">Mensagem automática de boas-vindas</div></div></div>
+            <div class="funnel-step"><div class="funnel-num">3</div><div><div class="funnel-label">"Especialista" envia picks do dia</div><div class="funnel-sub">Construção de confiança</div></div></div>
+            <div class="funnel-step"><div class="funnel-num">4</div><div><div class="funnel-label">Link de cadastro + bônus</div><div class="funnel-sub">Conversão com urgência</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHILE TRAFFIC -->
+  <div style="margin-bottom:3rem">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <span style="font-size:2rem">🇨🇱</span>
+      <div><h3 style="font-family:var(--font-d);font-weight:800;color:#fff;font-size:1.3rem">Chile</h3><p style="color:var(--accent);font-size:.8rem;font-weight:600">"Seguridad y Rapidez" · Instagram/TikTok → Landing Page</p></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🎥</span><div><h4>Roteiro de Vídeo (Motion)</h4><p>9:16 ou 4:5</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="script-box">
+              <h5>🎬 Visual: Cortes rápidos de futebol chileno + interface de app limpa e tecnológica</h5>
+              <div class="script-line"><span class="script-time">0–3s HOOK</span><span class="script-text"><strong>"¿Aburrido de esperar días por tu dinero? En [Marca], el retiro es al toque."</strong></span></div>
+              <div class="script-line"><span class="script-time">3–10s CORPO</span><span class="script-text">"La plataforma número 1 en Chile. Cuotas mejoradas para la Roja y soporte 24/7 en español chileno."</span></div>
+              <div class="script-line"><span class="script-time">10–15s CTA</span><span class="script-text"><strong>"Regístrate ahora y duplica tu primer depósito. El link está en la bio."</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="acc-item" style="margin-top:.5rem">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🖼️</span><div><h4>Criativo de Imagem</h4><p>Minimalista premium</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.75rem"><strong style="color:#fff">Estilo:</strong> Minimalista, alta definição, tecnológico</p>
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem"><strong style="color:#fff">Texto na imagem:</strong> "La Roja se juega todo. ¿Y tú? Bono de 100% garantizado."</p>
+            <p style="color:var(--text-dim);font-size:.85rem"><strong style="color:#fff">Por que funciona:</strong> O chileno é exigente visualmente. Interface clean + menção à seleção nacional converte melhor do que estética "de promoção".</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">✍️</span><div><h4>Copy para Post/Ad</h4><p>Instagram / TikTok</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="copy-box cl" style="position:relative">
+              <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+              <pre>¡Llegó la hora de jugar en serio en Chile! 🇨🇱🏔️
+
+Olvídate de las esperas eternas. Retira tus ganancias al instante con los métodos más seguros del país. La plataforma más rápida, con las mejores cuotas para la Roja y el campeonato nacional. ⚡️
+
+💎 Bono exclusivo: Duplicamos tu primer depósito hoy.
+🔐 Seguridad garantizada y transacciones encriptadas.
+
+Haz clic en "Registrarse" y empieza a ganar con los profesionales. 👇
+#ChileApuestas #LaRoja #PagaAlToque #ApuestasDeportivas</pre>
+            </div>
+            <div class="hl" style="margin-top:1rem"><h4>🧠 Gatilho: Escassez + Eficiência Técnica</h4><p>"Al toque", "seguridad garantizada", "transacciones encriptadas" — o chileno precisa sentir que a plataforma é <strong style="color:#fff">tecnologicamente superior e confiável</strong>, não só barata.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NIGERIA TRAFFIC -->
+  <div style="margin-bottom:3rem">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <span style="font-size:2rem">🇳🇬</span>
+      <div><h3 style="font-family:var(--font-d);font-weight:800;color:#fff;font-size:1.3rem">Nigéria</h3><p style="color:var(--danger);font-size:.8rem;font-weight:600">"Victory and High Odds" · Twitter(X)/FB Lite → Telegram</p></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🎥</span><div><h4>Roteiro de Vídeo (Influenciador)</h4><p>9:16 · Mobile-first</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="script-box">
+              <h5>🎬 Visual: Pessoa energética, falando rápido, bilhete de múltipla na tela</h5>
+              <div class="script-line"><span class="script-time">0–3s HOOK</span><span class="script-text"><strong>"Omo! Check this slip! 200 odds smashed again!"</strong></span></div>
+              <div class="script-line"><span class="script-time">3–10s CORPO</span><span class="script-text">"Stop playing with small boys. Join the winning team on Telegram. We don't miss!" (Mostra grupo Telegram cheio de notificações de ganhos)</span></div>
+              <div class="script-line"><span class="script-time">10–15s CTA</span><span class="script-text"><strong>"Tap the button, join my Telegram now. Free booking codes every day!"</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="acc-item" style="margin-top:.5rem">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🖼️</span><div><h4>Criativo de Imagem</h4><p>Neon · Alto impacto</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.75rem"><strong style="color:#fff">Estilo:</strong> Cores neon, textos grandes, estética de "ganho rápido"</p>
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem"><strong style="color:#fff">Texto na imagem:</strong> "Fastest Payout in Nigeria 🇳🇬. Get 300% Bonus on Sign-up."</p>
+            <p style="color:var(--text-dim);font-size:.85rem"><strong style="color:#fff">Por que funciona:</strong> Bônus altos e "Booking Codes" são o maior driver de cliques no mercado nigeriano. Urgência e promessa de ganho geram CTR muito alto.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">✍️</span><div><h4>Copy para Post/Ad</h4><p>Twitter (X) / Facebook</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="copy-box ng" style="position:relative">
+              <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+              <pre>Omo, don't sleep on this! 🇳🇬🦅
+
+While others are guessing, we are cashing out! 💰 Get access to daily 50+ odds and free booking codes that actually green. No stories, just results.
+
+🔥 300% Welcome Bonus for new members.
+🔥 Fastest payout in the Naija market.
+🔥 Join the winning tribe on Telegram for FREE.
+
+Tap the link below before the next kick-off! 👇
+#NaijaBet #BookingCodes #SureOdds #LagosLife</pre>
+            </div>
+            <div class="hl" style="margin-top:1rem"><h4>🧠 Gatilho: Autoridade (The Guru) + Urgência</h4><p>"Don't sleep", "before the next kick-off" cria urgência. "No stories, just results" e mostrar o grupo ativo cria autoridade. O nigeriano <strong style="color:#fff">entra pelo guru, fica pelos resultados</strong>.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINLAND TRAFFIC -->
+  <div style="margin-bottom:3rem">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)">
+      <span style="font-size:2rem">🇫🇮</span>
+      <div><h3 style="font-family:var(--font-d);font-weight:800;color:#fff;font-size:1.3rem">Finlândia</h3><p style="color:#a78bfa;font-size:.8rem;font-weight:600">"Data and Strategy" · Google Search/Reddit → Blog/Site</p></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🎥</span><div><h4>Roteiro de Vídeo (Documental)</h4><p>16:9 · Tom informativo</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="script-box">
+              <h5>🎬 Visual: Gráficos estatísticos, mapas de calor, narração calma e técnica</h5>
+              <div class="script-line"><span class="script-time">0–5s HOOK</span><span class="script-text"><strong>"Lopeta arvaaminen. Aloita analysointi."</strong> (Pare de adivinhar. Comece a analisar.)</span></div>
+              <div class="script-line"><span class="script-time">5–15s CORPO</span><span class="script-text">"Algoritmimme tutkii yli 1000 datapistettä per ottelu..." (Nosso algoritmo analisa mais de 1000 pontos de dados por partida. Sem emoções, só estatísticas.)</span></div>
+              <div class="script-line"><span class="script-time">15–20s CTA</span><span class="script-text"><strong>"Lue lisää ja katso tämän viikon analyysit verkkosivuiltamme."</strong> (Leia mais e veja as análises da semana.)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="acc-item" style="margin-top:.5rem">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">🖼️</span><div><h4>Criativo de Imagem</h4><p>Clean · Dashboard de dados</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.75rem"><strong style="color:#fff">Estilo:</strong> Clean, azul e branco, cara de software financeiro</p>
+            <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:.5rem"><strong style="color:#fff">Texto na imagem:</strong> "Matemaattinen etu puolellasi." (Vantagem matemática do seu lado.)</p>
+            <p style="color:var(--text-dim);font-size:.85rem"><strong style="color:#fff">Por que funciona:</strong> O finlandês respeita lógica e dados. Vender como "ferramenta de análise" em vez de "sorte" converte muito mais.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="acc-item open">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <div class="acc-head-left"><span class="acc-head-icon">✍️</span><div><h4>Copy para Post/Ad</h4><p>Reddit / Google</p></div></div>
+            <span class="acc-arrow">▼</span>
+          </div>
+          <div class="acc-body" style="padding-top:1rem">
+            <div class="copy-box fi" style="position:relative">
+              <button class="copy-btn" onclick="copyText(this)">Copiar</button>
+              <pre>Faktat tiskiin – optimoi vedonlyöntisi datalla. 🇫🇮📈
+
+Vedonlyönti ei ole onnenkauppaa, se on matematiikkaa. Meidän analyysimme perustuvat kovaan dataan, eivät arvauksiin.
+
+🔍 Syvälliset otteluanalyysit
+🔍 Läpinäkyvä seuranta
+🔍 Vain luotettavat toimijat
+
+Lue viikon analyysi verkkosivuiltamme. 👇
+#Vedonlyönti #Vihjeet #DataAnalyysi</pre>
+            </div>
+            <div class="hl" style="margin-top:1rem;border-color:rgba(167,139,250,.3)"><h4>🧠 Gatilho: Especificidade + Curadoria</h4><p>"Faktat tiskiin" (Fatos na mesa) é direto. O finlandês não tolera hype. <strong style="color:#fff">Transparência e dados verificáveis</strong> são o que gera confiança e conversão neste mercado.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO CANAIS -->
+  <div class="tbl-wrap fade-in">
+    <table>
+      <thead><tr><th>País</th><th>Canal de Ads</th><th>Destino da Conversão</th><th>CPA</th><th>LTV</th></tr></thead>
+      <tbody>
+        <tr><td>🇲🇽 México</td><td>Facebook / Instagram</td><td>WhatsApp</td><td><span class="tag ta">Médio</span></td><td><span class="tag ta">Médio</span></td></tr>
+        <tr><td>🇨🇱 Chile</td><td>Instagram / TikTok</td><td>Landing Page Direta</td><td><span class="tag ta">Médio</span></td><td><span class="tag tg">Alto</span></td></tr>
+        <tr><td>🇳🇬 Nigéria</td><td>Twitter (X) / FB Lite</td><td>Canal do Telegram</td><td><span class="tag tg">Baixo</span></td><td><span class="tag tr">Baixo</span></td></tr>
+        <tr><td>🇫🇮 Finlândia</td><td>Google Search / Reddit</td><td>Blog / Site de Análise</td><td><span class="tag tr">Muito Alto</span></td><td><span class="tag tp">Altíssimo</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</section>
+</div><!-- /page-traffic -->
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 4 — NODE DATA
+════════════════════════════════════════════════ -->
+<div class="page" id="page-nodedata">
+<section style="padding-top:40px">
+<div class="container">
+  <div class="sec-tag">Node Data</div>
+  <h2>Onde Entramos</h2>
+  <p class="sec-desc">6 dores reais da expansão internacional da Bet7k — e como a Node Data resolve cada uma.</p>
+
+  <div class="grid-2" style="margin-bottom:3rem">
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <div class="card-icon">🔔</div>
+      <h3>Retenção em Tempo Real</h3>
+      <p>Se o usuário deposita e o saldo não aparece, ou trava no saque, ele vai para o Reclame Aqui — ou muda de plataforma. <strong style="color:#fff">Interceptar essa frustração via WhatsApp antes do dano</strong>, em qualquer mercado, é o produto mais imediato.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent3)">
+      <div class="card-icon">🌍</div>
+      <h3>Atendimento Multi-Idioma</h3>
+      <p>Inglês nigeriano, espanhol chileno/mexicano, finlandês. Contratar call centers locais é caro e lento. <strong style="color:#fff">IA treinada por mercado mantém padrão sem estrutura física local.</strong></p>
+    </div>
+    <div class="card" style="border-top:3px solid #7c3aed">
+      <div class="card-icon">📋</div>
+      <h3>Compliance Multi-Jurisdicional</h3>
+      <p>LGPD (BR), GDPR (Finlândia), NDPR (Nigéria) simultaneamente. <strong style="color:#fff">Pipeline de dados que automatiza relatórios regulatórios por jurisdição</strong> — redução de risco legal real.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent4)">
+      <div class="card-icon">🎮</div>
+      <h3>Jogo Responsável como Lei</h3>
+      <p>Brasil e Finlândia exigem monitoramento de comportamento de risco. <strong style="color:#fff">Identificar padrões de desespero nas mensagens e alertar a plataforma</strong> transforma compliance em vantagem operacional.</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--danger)">
+      <div class="card-icon">📲</div>
+      <h3>KYC Guiado no Onboarding</h3>
+      <p>Verificação de identidade é a maior causa de abandono no cadastro. <strong style="color:#fff">Guiar o usuário pelo WhatsApp para enviar documentos aumenta conversão</strong> — especialmente em Nigéria e México.</p>
+    </div>
+    <div class="card" style="border-top:3px solid #0d9488">
+      <div class="card-icon">📊</div>
+      <h3>Inteligência de Afiliados</h3>
+      <p>O 7k.Partners já tem app, mas <strong style="color:#fff">modelos de LTV real por fonte de aquisição e otimização de ROI por mercado</strong> são o próximo nível — e dependem de dados estruturados.</p>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-bottom:3rem"></div>
+
+  <div class="sec-tag">Para a Reunião</div>
+  <h2>O que falar para o C-Level</h2>
+
+  <div class="grid-2" style="margin-bottom:2rem">
+    <div class="card" style="border-color:rgba(16,185,129,.3)">
+      <h3 style="color:var(--accent3)">✅ O que a Bet7k faz bem</h3>
+      <p style="margin-top:.75rem;line-height:2">— Crescimento de 4x em 2 anos<br>— PIX instantâneo como diferencial real<br>— Licença entre as primeiras do Brasil<br>— Presença esportiva de alto perfil (CBV, Série A, Neto)<br>— 7k.Partners com app próprio<br>— CEO premiada internacionalmente</p>
+    </div>
+    <div class="card" style="border-color:rgba(239,68,68,.3)">
+      <h3 style="color:var(--danger)">⚠️ Onde estão as dores</h3>
+      <p style="margin-top:.75rem;line-height:2">— 4 mercados = 4 regulações de dados<br>— Suporte local em idiomas diferentes<br>— KYC com atrito alto em mercados emergentes<br>— Sem PIX no México e Nigéria<br>— GDPR exige compliance diferente do BR<br>— Analytics de afiliados sem centralização</p>
+    </div>
+  </div>
+
+  <div class="hl">
+    <h4>💡 A mensagem central</h4>
+    <p style="margin-top:.5rem">A Bet7k <strong style="color:#fff">resolveu o Brasil</strong>. O desafio agora é replicar esse sucesso em 4 mercados ao mesmo tempo — cada um com sua língua, regulação, meio de pagamento e perfil de apostador. Isso não é problema de produto. <strong style="color:#fff">É problema de dados, de escala de atendimento e de compliance inteligente.</strong> É exatamente o que a Node Data resolve.</p>
+  </div>
+</div>
+</section>
+</div><!-- /page-nodedata -->
+
+<footer>
+  <p>Preparado pela <strong>Node Data</strong> · Briefing interno · Março 2026<br>
+  <span style="opacity:.5;font-size:.7rem">Fontes: Ministério da Fazenda BR, SPA/MF, iGamingToday, Statista, ICLG, Governo da Finlândia, SCCG, Games Magazine Brasil e demais fontes públicas.</span></p>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// COUNTRY TABS
+function showCountry(id) {
+  document.querySelectorAll('.country-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(head) {
+  const item = head.parentElement;
+  item.classList.toggle('open');
+}
+
+// COPY BUTTON
+function copyText(btn) {
+  const pre = btn.parentElement.querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent).then(() => {
+    btn.textContent = 'Copiado!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// FADE IN ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, .kpi, .score-card, .channel-card, .acc-item, .fade-in').forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
